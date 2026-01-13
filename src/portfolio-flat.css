@@ -1418,3 +1418,133 @@ body {
 }
 
 
+.carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin-top: 40px;
+}
+
+
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.5s ease;
+  align-items: center;
+}
+
+
+.project-card-modern {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  overflow: hidden;
+  width: 400px;   
+  min-width: 400px;
+  height: 500px;  
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  transition: transform 0.5s, opacity 0.5s;
+}
+
+
+.project-card-modern.prev,
+.project-card-modern.next {
+  transform: scale(0.85); 
+  opacity: 0.5;           
+  z-index: 1;
+}
+
+.project-card-modern.active {
+  transform: scale(1);    
+  opacity: 1;
+  z-index: 2;
+}
+
+
+.project-image-modern {
+  width: 100%;
+  height: 60%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.project-img-modern {
+  width: 100%;
+  height: 100%;
+  
+}
+
+
+.project-overlay {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+
+.project-content-modern {
+  padding: 15px;
+  width: 100%;
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.project-tags-modern {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tag-modern {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #fff;
+}
+
+.tag-modern.red { background: #e74c3c; }
+.tag-modern.green { background: #27ae60; }
+.tag-modern.blue { background: #2980b9; }
+
+
+.carousel-btn {
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  border: none;
+  font-size: 2rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.carousel-btn:hover {
+  background: rgba(0,0,0,0.8);
+  transform: translateY(-50%) scale(1.1);
+}
+
+
+.carousel-btn:first-of-type { left: 20px; }
+.carousel-btn:last-of-type { right: 20px; }
