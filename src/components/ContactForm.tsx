@@ -1,11 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Mail } from "lucide-react";
 import { createClient } from "@supabase/supabase-js";
-import ContactForm from "./ContactForm";
 
-// ⚠️ Remplace ces valeurs par tes clés Supabase
-const supabaseUrl = "https://YOUR_SUPABASE_URL.supabase.co";
-const supabaseKey = "YOUR_SUPABASE_ANON_KEY";
+const supabaseUrl = "https://vghcdfjxautvkjwffven.supabase.co";
+const supabaseKey = "sb_publishable_5pesOatGms1aJSCedQuuOw_hCzVW3M0";
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 export default function ContactForm() {
@@ -37,15 +35,15 @@ export default function ContactForm() {
       <div className="container">
         <div className="section-header-center">
           <Mail className="section-icon-mega dark" />
-          <h2 className="section-title">Contactez-moi</h2>
+          <h2 className="section-title">Prenez directement contact avec moi </h2>
           <p className="section-intro">
             Laissez-moi un message ou votre email, je vous répondrai rapidement.
           </p>
         </div>
 
-        <form className="contact-form" onSubmit={handleSubmit}>
+        <form className="contact-form" method="POST" action="https://formspree.io/f/meeeqvvy">
           <div className="form-group">
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email" className="comment-form">Email</label>
             <input
               id="email"
               type="email"
@@ -53,17 +51,19 @@ export default function ContactForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
+              name="email"
             />
           </div>
 
           <div className="form-group">
-            <label htmlFor="message">Message</label>
+            <label htmlFor="message" className="comment-form">Message</label>
             <textarea
               id="message"
               placeholder="Votre message..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               required
+              name="message"
             />
           </div>
 
@@ -74,7 +74,10 @@ export default function ContactForm() {
           {status === "success" && <p className="form-status success">Message envoyé !</p>}
           {status === "error" && <p className="form-status error">Erreur, réessayez.</p>}
         </form>
+        
       </div>
+    
     </section>
   );
 }
+

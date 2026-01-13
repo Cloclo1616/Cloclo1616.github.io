@@ -36,6 +36,8 @@ import Compétences from "./components/Compétences";
 import Projets from "./components/Projets";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import ContactForm from "./components/ContactForm";
+import CommentForm from "./components/CommentForm";
 
 
 export default function App() {
@@ -260,6 +262,9 @@ export default function App() {
 
       {/* SECTION MAILING LIST */}
       <ContactForm />
+
+      {/* SECTION COMMENTAIRES */}
+      <CommentForm />
 
       {/* FOOTER */}
       <Footer />
